@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  nginx:
+    build: .
+    container_name: my_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+    environment:
+      - ENV=hello_world
+    networks:
+      - my_network
+
+networks:
+  my_network:
